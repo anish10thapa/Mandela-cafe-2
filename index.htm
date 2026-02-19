@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Mandela Cafe — Menu</title>
+<meta name="description" content="Explore the full menu at Mandela Cafe, Itahari, Nepal. Premium coffee, food and desserts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════ */
+:root {
+  --ink:#0d0804; --bark:#1a0d05; --mahogany:#3a1e0f;
+  --gold:#c8962e; --gold-l:#e8b84b; --gold-d:#a07020;
+  --cream:#fdf7f0; --parchment:#f5e6d3; --warm:#f0d9bc;
+  --gb:rgba(200,150,46,.15); --gs:rgba(255,255,255,.03);
+  --page-w:#faf5ed; --page-shadow:rgba(0,0,0,.45);
+  --spine:#2c1508;
+  --transition: cubic-bezier(.76,0,.24,1);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; height:100%; }
+body {
+  background:var(--ink);
+  color:var(--parchment);
+  font-family:'DM Sans', sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ═══════════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════════ */
+#cur { position:fixed; width:10px; height:10px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:99999; transform:translate(-50%,-50%); mix-blend-mode:difference; transition:width .18s,height .18s; }
+#curR { position:fixed; width:36px; height:36px; border:1px solid var(--gold); border-radius:50%; pointer-events:none; z-index:99998; transform:translate(-50%,-50%); transition:all .09s ease; opacity:.4; }
+#curR.big { width:54px!important; height:54px!important; opacity:.18!important; }
+#cur.sm { width:4px!important; height:4px!important; }
+
+/* ═══════════════════════════════════════════
+   LOADER
+═══════════════════════════════════════════ */
+#loader {
+  position:fixed; inset:0; background:var(--ink); z-index:9999;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px;
+  transition:opacity .9s ease, transform .9s ease;
+}
+#loader.out { opacity:0; pointer-events:none; transform:scale(1.03); }
+.load-title { font-family:'Cinzel',serif; font-size:clamp(1.8rem,4vw,3rem); color:var(--gold-l); letter-spacing:12px; }
+.load-sub { font-family:'Cormorant Garamond',serif; font-size:.8rem; letter-spacing:6px; color:rgba(245,230,211,.3); text-transform:uppercase; }
+.load-bar-wrap { width:200px; height:1px; background:rgba(200,150,46,.1); overflow:hidden; }
+.load-bar { height:100%; background:linear-gradient(90deg,transparent,var(--gold),var(--gold-l)); width:0; animation:lbf 2.2s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes lbf { to { width:100%; } }
+.load-book { width:80px; height:60px; position:relative; }
+.load-page {
+  position:absolute; top:0; right:0; width:40px; height:60px;
+  background:var(--parchment); border-radius:0 4px 4px 0;
+  transform-origin:left center;
+  animation:pageflip 1.8s ease infinite;
+}
+.load-page:nth-child(2) { animation-delay:.3s; opacity:.7; }
+.load-page:nth-child(3) { animation-delay:.6s; opacity:.4; }
+@keyframes pageflip {
+  0% { transform:rotateY(0deg); }
+  50% { transform:rotateY(-120deg); }
+  100% { transform:rotateY(-180deg); }
+}
+
+/* ═══════════════════════════════════════════
+   TOP NAV
+═══════════════════════════════════════════ */
+#topnav {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  padding:16px 4vw;
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(to bottom,rgba(13,8,4,.95),transparent);
+  transition:all .4s;
+}
+#topnav.solid {
+  background:rgba(13,8,4,.97);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--gb);
+  padding:12px 4vw;
+}
+.nav-logo {
+  font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--gold-l);
+  letter-spacing:3px; text-decoration:none; display:flex; align-items:center; gap:6px;
+}
+.nav-logo span { font-style:italic; color:var(--parchment); opacity:.65; }
+.nav-right { display:flex; align-items:center; gap:12px; }
+.nav-back {
+  font-family:'DM Sans',sans-serif; font-size:.68rem; letter-spacing:2px;
+  text-transform:uppercase; color:rgba(245,230,211,.5); text-decoration:none;
+  padding:8px 16px; border:1px solid var(--gb); border-radius:2px; transition:all .3s;
+  background:none; cursor:pointer;
+}
+.nav-back:hover { color:var(--gold-l); border-color:rgba(200,150,46,.4); }
+.cart-btn {
+  position:relative; background:var(--gold); color:var(--ink); border:none;
+  padding:9px 20px; font-family:'DM Sans',sans-serif; font-size:.72rem;
+  letter-spacing:2px; text-transform:uppercase; font-weight:600; cursor:pointer;
+  border-radius:2px; transition:all .3s; display:flex; align-items:center; gap:8px;
+}
+.cart-btn:hover { background:var(--gold-l); transform:translateY(-1px); box-shadow:0 8px 24px rgba(200,150,46,.3); }
+.cart-count {
+  background:var(--ink); color:var(--gold-l); width:20px; height:20px;
+  border-radius:50%; font-size:.65rem; display:flex; align-items:center; justify-content:center;
+  font-weight:700; transition:transform .3s;
+}
+.cart-count.bump { animation:bump .3s ease; }
+@keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.35)} }
+
+/* ═══════════════════════════════════════════
+   BOOK HERO
+═══════════════════════════════════════════ */
+.book-hero {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden; padding:80px 4vw 40px;
+}
+.book-hero-bg {
+  position:absolute; inset:0;
+}
+.book-hero-bg img {
+  width:100%; height:100%; object-fit:cover;
+  filter:brightness(.25) saturate(0.6);
+}
+.book-hero-bg::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 60%, rgba(200,150,46,.08) 0%, rgba(13,8,4,.98) 70%);
+}
+.book-hero-content {
+  position:relative; z-index:10; text-align:center; max-width:700px;
+}
+.hero-eyebrow {
+  font-family:'Cormorant Garamond',serif; font-size:.72rem; letter-spacing:8px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:20px; display:block;
+  opacity:0; animation:fadeUp .8s ease 2.8s forwards;
+}
+.hero-title {
+  font-family:'Cinzel',serif; font-size:clamp(3rem,8vw,7rem);
+  color:var(--cream); line-height:.9; letter-spacing:4px;
+  opacity:0; animation:fadeUp 1s ease 3s forwards;
+}
+.hero-title em { display:block; font-family:'Playfair Display',serif; font-style:italic; color:var(--gold-l); font-size:.55em; letter-spacing:8px; margin-top:10px; }
+.hero-rule { width:80px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:28px auto; opacity:0; animation:fadeUp .8s ease 3.3s forwards; }
+.hero-sub {
+  font-family:'Cormorant Garamond',serif; font-size:1.15rem; color:rgba(245,230,211,.6);
+  line-height:1.8; letter-spacing:.5px; margin-bottom:40px;
+  opacity:0; animation:fadeUp .8s ease 3.5s forwards;
+}
+.hero-cta {
+  display:inline-flex; align-items:center; gap:12px;
+  background:var(--gold); color:var(--ink); border:none;
+  padding:16px 36px; font-family:'Cinzel',serif; font-size:.78rem;
+  letter-spacing:3px; text-transform:uppercase; font-weight:600; cursor:pointer;
+  border-radius:2px; transition:all .35s;
+  opacity:0; animation:fadeUp .8s ease 3.8s forwards;
+}
+.hero-cta:hover { background:var(--gold-l); transform:translateY(-3px); box-shadow:0 16px 40px rgba(200,150,46,.4); }
+.hero-cta svg { width:18px; height:18px; }
+.scroll-hint {
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  opacity:0; animation:fadeUp .8s ease 4.2s forwards;
+}
+.scroll-hint span { font-size:.58rem; letter-spacing:4px; text-transform:uppercase; color:var(--gold); }
+.scroll-line { width:1px; height:44px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2s ease infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:1}50%{opacity:.1} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)} }
+
+/* ═══════════════════════════════════════════
+   CHAPTER NAV STRIP
+═══════════════════════════════════════════ */
+.chapter-nav {
+  position:sticky; top:60px; z-index:400;
+  background:rgba(13,8,4,.97); backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--gb); border-top:1px solid var(--gb);
+  padding:0 4vw; overflow-x:auto; scrollbar-width:none;
+  display:flex; align-items:stretch;
+}
+.chapter-nav::-webkit-scrollbar { display:none; }
+.ch-btn {
+  flex-shrink:0; background:none; border:none; color:rgba(245,230,211,.45);
+  font-family:'Cormorant Garamond',serif; font-size:.92rem; letter-spacing:2px;
+  padding:16px 22px; cursor:pointer; transition:all .3s; position:relative;
+  white-space:nowrap; border-right:1px solid var(--gb);
+}
+.ch-btn:last-child { border-right:none; }
+.ch-btn::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background:var(--gold); transform:scaleX(0); transition:transform .35s var(--transition);
+}
+.ch-btn.active { color:var(--gold-l); }
+.ch-btn.active::after { transform:scaleX(1); }
+.ch-btn:hover { color:var(--parchment); }
+
+/* ═══════════════════════════════════════════
+   3D BOOK CONTAINER
+═══════════════════════════════════════════ */
+.book-world {
+  padding:60px 2vw 80px;
+  perspective:2000px;
+  perspective-origin:50% 40%;
+}
+
+.book-spread {
+  width:100%;
+  max-width:1300px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  transform-style:preserve-3d;
+  min-height:700px;
+}
+
+/* SPINE */
+.book-spine {
+  position:absolute; left:50%; top:0; bottom:0;
+  width:24px; transform:translateX(-50%);
+  background:linear-gradient(180deg, var(--spine) 0%, #4a2510 50%, var(--spine) 100%);
+  z-index:50;
+  box-shadow:
+    -8px 0 20px rgba(0,0,0,.5),
+    8px 0 20px rgba(0,0,0,.5),
+    inset -2px 0 6px rgba(255,255,255,.05),
+    inset 2px 0 6px rgba(255,255,255,.05);
+}
+.spine-text {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(90deg);
+  font-family:'Cinzel',serif; font-size:.52rem; letter-spacing:4px;
+  color:rgba(200,150,46,.4); white-space:nowrap; text-transform:uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   PAGES — LEFT (Chapter Cover)
+═══════════════════════════════════════════ */
+.page-left {
+  position:relative;
+  background:var(--ink);
+  border-radius:6px 0 0 6px;
+  overflow:hidden;
+  min-height:700px;
+  transform-style:preserve-3d;
+  box-shadow:
+    -12px 8px 40px rgba(0,0,0,.7),
+    inset 20px 0 60px rgba(0,0,0,.4);
+}
+.page-left-bg { position:absolute; inset:0; }
+.page-left-bg img { width:100%; height:100%; object-fit:cover; transition:transform 8s ease; }
+.page-left:hover .page-left-bg img { transform:scale(1.05); }
+.page-left-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(13,8,4,.6) 0%, rgba(13,8,4,.3) 50%, rgba(13,8,4,.7) 100%);
+}
+.page-left-content {
+  position:absolute; inset:0; z-index:10;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:48px 44px;
+}
+.chapter-num {
+  font-family:'Cinzel',serif; font-size:5rem; color:rgba(200,150,46,.15);
+  line-height:1; font-weight:600; margin-bottom:12px;
+  display:block;
+}
+.chapter-label {
+  font-family:'Cormorant Garamond',serif; font-size:.72rem; letter-spacing:6px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:block;
+}
+.chapter-title {
+  font-family:'Playfair Display',serif; font-size:clamp(2rem,3.5vw,3.2rem);
+  color:var(--cream); line-height:1.05; margin-bottom:14px;
+}
+.chapter-title em { font-style:italic; color:var(--gold-l); }
+.chapter-desc {
+  font-family:'Cormorant Garamond',serif; font-size:1rem;
+  color:rgba(245,230,211,.65); line-height:1.8; max-width:340px;
+}
+.page-num-left {
+  position:absolute; bottom:20px; left:44px; z-index:10;
+  font-family:'Cormorant Garamond',serif; font-size:.7rem; letter-spacing:3px;
+  color:rgba(245,230,211,.25); text-transform:uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   PAGES — RIGHT (Menu Items)
+═══════════════════════════════════════════ */
+.page-right {
+  position:relative;
+  background:var(--page-w);
+  border-radius:0 6px 6px 0;
+  overflow:hidden;
+  min-height:700px;
+  transform-style:preserve-3d;
+  box-shadow:
+    12px 8px 40px rgba(0,0,0,.6),
+    inset -20px 0 60px rgba(0,0,0,.06);
+}
+/* Paper texture overlay */
+.page-right::before {
+  content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg, rgba(200,150,46,.018) 0, rgba(200,150,46,.018) 1px, transparent 1px, transparent 32px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+}
+/* Page curl shadow */
+.page-right::after {
+  content:''; position:absolute; top:0; bottom:0; right:0; width:40px; z-index:2; pointer-events:none;
+  background:linear-gradient(to left, rgba(0,0,0,.12), transparent);
+}
+.page-right-inner {
+  position:relative; z-index:5; padding:36px 32px 60px 36px;
+  height:100%; overflow-y:auto; scrollbar-width:thin;
+  scrollbar-color:rgba(200,150,46,.2) transparent;
+}
+.page-right-inner::-webkit-scrollbar { width:3px; }
+.page-right-inner::-webkit-scrollbar-thumb { background:rgba(200,150,46,.25); border-radius:2px; }
+.page-header {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  padding-bottom:20px; border-bottom:1px solid rgba(58,30,15,.12); margin-bottom:24px;
+}
+.page-header h3 {
+  font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--mahogany);
+  font-weight:600;
+}
+.item-count { font-family:'Cormorant Garamond',serif; font-size:.8rem; color:rgba(58,30,15,.4); letter-spacing:2px; }
+.page-num-right {
+  position:absolute; bottom:20px; right:32px; z-index:10;
+  font-family:'Cormorant Garamond',serif; font-size:.7rem; letter-spacing:3px;
+  color:rgba(58,30,15,.25); text-transform:uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   MENU ITEM CARDS (on right page)
+═══════════════════════════════════════════ */
+.items-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.item-card {
+  background:#fff;
+  border:1px solid rgba(58,30,15,.08);
+  border-radius:4px;
+  overflow:hidden;
+  transition:all .38s ease;
+  cursor:pointer;
+  position:relative;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+.item-card:hover {
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 16px 40px rgba(0,0,0,.14);
+  border-color:rgba(200,150,46,.35);
+}
+.item-img {
+  width:100%; height:130px; overflow:hidden; position:relative;
+}
+.item-img img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .6s ease;
+}
+.item-card:hover .item-img img { transform:scale(1.1); }
+.item-badge {
+  position:absolute; top:8px; left:8px; z-index:5;
+  padding:3px 10px; border-radius:2px; font-size:.55rem; letter-spacing:1.5px;
+  text-transform:uppercase; font-weight:600; font-family:'DM Sans',sans-serif;
+}
+.badge-sig { background:rgba(200,150,46,.9); color:var(--ink); }
+.badge-hot { background:rgba(200,70,30,.85); color:#fff; }
+.badge-cold { background:rgba(40,120,190,.85); color:#fff; }
+.badge-veg { background:rgba(40,160,80,.85); color:#fff; }
+.badge-best { background:rgba(58,30,15,.85); color:var(--gold-l); }
+.item-body { padding:12px 14px 14px; }
+.item-name {
+  font-family:'Playfair Display',serif; font-size:.95rem; color:var(--mahogany);
+  font-weight:600; margin-bottom:4px; line-height:1.25;
+}
+.item-desc {
+  font-family:'Cormorant Garamond',serif; font-size:.82rem; color:rgba(58,30,15,.55);
+  line-height:1.55; margin-bottom:10px;
+}
+.item-footer { display:flex; justify-content:space-between; align-items:center; }
+.item-price {
+  font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold-d);
+  font-weight:700;
+}
+.add-btn {
+  background:var(--mahogany); color:var(--gold-l); border:none;
+  width:30px; height:30px; border-radius:50%; font-size:1.1rem;
+  cursor:pointer; transition:all .28s; display:flex; align-items:center; justify-content:center;
+  font-weight:300; line-height:1;
+}
+.add-btn:hover { background:var(--gold); color:var(--ink); transform:scale(1.15) rotate(90deg); }
+.add-btn svg { width:14px; height:14px; }
+
+/* ═══════════════════════════════════════════
+   3D PAGE FLIP ANIMATION
+═══════════════════════════════════════════ */
+.book-spread { transition:none; }
+
+/* Flip panels that animate */
+.flip-panel {
+  position:absolute; inset:0;
+  transform-style:preserve-3d;
+  transform-origin:left center;
+  transition:transform .85s var(--transition);
+  pointer-events:none; z-index:100;
+}
+.flip-panel.flipping-forward { animation:flipForward .85s var(--transition) forwards; }
+.flip-panel.flipping-back { animation:flipBack .85s var(--transition) forwards; }
+@keyframes flipForward {
+  0% { transform:rotateY(0deg); }
+  45% { transform:rotateY(-100deg); box-shadow:20px 0 50px rgba(0,0,0,.4); }
+  100% { transform:rotateY(-180deg); }
+}
+@keyframes flipBack {
+  0% { transform:rotateY(-180deg); }
+  55% { transform:rotateY(-80deg); box-shadow:-20px 0 50px rgba(0,0,0,.4); }
+  100% { transform:rotateY(0deg); }
+}
+.flip-face {
+  position:absolute; inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.flip-front { background:var(--page-w); border-radius:0 6px 6px 0; }
+.flip-back {
+  background:var(--page-w); border-radius:6px 0 0 6px;
+  transform:rotateY(180deg);
+}
+/* Flip shadow overlay */
+.flip-shadow {
+  position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(to right, rgba(0,0,0,.35) 0%, transparent 40%);
+  pointer-events:none;
+}
+.flip-shadow-back {
+  background:linear-gradient(to left, rgba(0,0,0,.35) 0%, transparent 40%);
+}
+
+/* ═══════════════════════════════════════════
+   PAGE NAVIGATION BUTTONS
+═══════════════════════════════════════════ */
+.page-nav {
+  display:flex; justify-content:center; align-items:center;
+  gap:24px; padding:32px 0 60px;
+}
+.pnav-btn {
+  display:flex; align-items:center; gap:10px;
+  background:transparent; border:1px solid var(--gb); color:var(--parchment);
+  font-family:'Cormorant Garamond',serif; font-size:1rem; letter-spacing:2px;
+  padding:13px 28px; cursor:pointer; border-radius:2px; transition:all .32s;
+}
+.pnav-btn:hover:not(:disabled) { border-color:rgba(200,150,46,.5); color:var(--gold-l); transform:translateX(-3px); }
+.pnav-btn.next:hover:not(:disabled) { transform:translateX(3px); }
+.pnav-btn:disabled { opacity:.2; cursor:not-allowed; }
+.pnav-btn svg { width:16px; height:16px; }
+.page-indicator {
+  font-family:'Cormorant Garamond',serif; font-size:.85rem; letter-spacing:3px;
+  color:rgba(245,230,211,.3); display:flex; align-items:center; gap:8px;
+}
+.pi-dot { width:6px; height:6px; border-radius:50%; background:rgba(200,150,46,.3); transition:all .3s; }
+.pi-dot.active { background:var(--gold); transform:scale(1.4); }
+
+/* ═══════════════════════════════════════════
+   CART DRAWER
+═══════════════════════════════════════════ */
+.cart-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:600;
+  opacity:0; pointer-events:none; transition:opacity .4s; backdrop-filter:blur(8px);
+}
+.cart-overlay.open { opacity:1; pointer-events:all; }
+.cart-drawer {
+  position:fixed; top:0; right:0; bottom:0; width:420px; max-width:95vw;
+  background:var(--bark); border-left:1px solid var(--gb); z-index:700;
+  transform:translateX(100%); transition:transform .55s var(--transition);
+  display:flex; flex-direction:column;
+  box-shadow:-20px 0 60px rgba(0,0,0,.6);
+}
+.cart-drawer.open { transform:translateX(0); }
+.cart-head {
+  padding:24px 28px; border-bottom:1px solid var(--gb);
+  display:flex; justify-content:space-between; align-items:center; flex-shrink:0;
+}
+.cart-head h2 { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--cream); }
+.cart-head p { font-size:.72rem; letter-spacing:2px; text-transform:uppercase; color:rgba(245,230,211,.35); margin-top:2px; }
+.cart-close {
+  background:none; border:1px solid var(--gb); color:var(--parchment);
+  width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1rem;
+  transition:all .28s; display:flex; align-items:center; justify-content:center;
+}
+.cart-close:hover { border-color:var(--gold); color:var(--gold-l); }
+.cart-items { flex:1; overflow-y:auto; padding:20px 28px; scrollbar-width:thin; scrollbar-color:rgba(200,150,46,.2) transparent; }
+.cart-items::-webkit-scrollbar { width:3px; }
+.cart-items::-webkit-scrollbar-thumb { background:rgba(200,150,46,.2); border-radius:2px; }
+.cart-empty {
+  height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:16px; text-align:center;
+}
+.cart-empty svg { width:56px; height:56px; opacity:.2; }
+.cart-empty p { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:rgba(245,230,211,.35); }
+.cart-item {
+  display:flex; gap:14px; padding:16px 0; border-bottom:1px solid rgba(200,150,46,.08);
+  align-items:center;
+}
+.cart-item:last-child { border-bottom:none; }
+.ci-img { width:64px; height:64px; border-radius:3px; overflow:hidden; flex-shrink:0; }
+.ci-img img { width:100%; height:100%; object-fit:cover; }
+.ci-info { flex:1; min-width:0; }
+.ci-name { font-family:'Playfair Display',serif; font-size:.9rem; color:var(--cream); margin-bottom:3px; }
+.ci-price { font-size:.8rem; color:var(--gold); }
+.ci-controls { display:flex; align-items:center; gap:10px; margin-top:8px; }
+.qty-btn {
+  width:26px; height:26px; border-radius:50%; background:rgba(200,150,46,.12);
+  border:1px solid rgba(200,150,46,.2); color:var(--parchment); cursor:pointer;
+  font-size:.9rem; transition:all .25s; display:flex; align-items:center; justify-content:center;
+}
+.qty-btn:hover { background:rgba(200,150,46,.25); }
+.qty-num { font-family:'Playfair Display',serif; font-size:1rem; color:var(--cream); min-width:20px; text-align:center; }
+.ci-remove { margin-left:auto; background:none; border:none; color:rgba(245,230,211,.25); cursor:pointer; font-size:.8rem; transition:color .25s; }
+.ci-remove:hover { color:#e07060; }
+.cart-foot { padding:24px 28px; border-top:1px solid var(--gb); flex-shrink:0; }
+.cart-subtotal { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+.cart-subtotal span { font-family:'Cormorant Garamond',serif; font-size:.9rem; color:rgba(245,230,211,.5); letter-spacing:1px; }
+.cart-subtotal strong { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--gold-l); }
+.cart-note {
+  width:100%; background:rgba(255,255,255,.04); border:1px solid var(--gb); color:var(--parchment);
+  padding:10px 14px; font-family:'DM Sans',sans-serif; font-size:.8rem; border-radius:2px;
+  outline:none; resize:none; height:64px; margin-bottom:16px; transition:border-color .3s;
+}
+.cart-note:focus { border-color:rgba(200,150,46,.5); }
+.cart-note::placeholder { color:rgba(245,230,211,.25); }
+.order-btns { display:grid; gap:10px; }
+.wa-order-btn {
+  background:#25D366; color:#fff; border:none; padding:15px;
+  font-family:'DM Sans',sans-serif; font-size:.78rem; letter-spacing:2px;
+  text-transform:uppercase; font-weight:600; cursor:pointer; border-radius:2px;
+  transition:all .3s; display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.wa-order-btn:hover { background:#1eaf55; transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,211,102,.35); }
+.wa-order-btn svg { width:20px; height:20px; }
+.clear-btn {
+  background:transparent; border:1px solid rgba(200,150,46,.2); color:rgba(245,230,211,.4);
+  padding:10px; font-family:'DM Sans',sans-serif; font-size:.68rem; letter-spacing:2px;
+  text-transform:uppercase; cursor:pointer; border-radius:2px; transition:all .3s;
+}
+.clear-btn:hover { border-color:rgba(200,80,60,.4); color:#e07060; }
+
+/* ═══════════════════════════════════════════
+   ITEM DETAIL MODAL
+═══════════════════════════════════════════ */
+.modal-bg {
+  position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:800;
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  opacity:0; pointer-events:none; transition:opacity .35s; backdrop-filter:blur(16px);
+}
+.modal-bg.open { opacity:1; pointer-events:all; }
+.modal-box {
+  background:var(--bark); border:1px solid var(--gb); border-radius:6px;
+  max-width:720px; width:100%; max-height:90vh; overflow:hidden;
+  display:grid; grid-template-columns:1fr 1fr;
+  transform:scale(.92) translateY(20px); transition:transform .38s;
+  box-shadow:0 40px 100px rgba(0,0,0,.8);
+}
+.modal-bg.open .modal-box { transform:scale(1) translateY(0); }
+.modal-img { position:relative; overflow:hidden; }
+.modal-img img { width:100%; height:100%; object-fit:cover; min-height:380px; }
+.modal-img-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top,rgba(13,8,4,.7) 0%,transparent 50%);
+}
+.modal-badges { position:absolute; top:16px; left:16px; display:flex; gap:6px; flex-wrap:wrap; }
+.modal-content { padding:36px 32px; display:flex; flex-direction:column; overflow-y:auto; }
+.modal-close {
+  position:absolute; top:14px; right:18px; background:rgba(255,255,255,.08);
+  border:1px solid var(--gb); color:var(--parchment); width:34px; height:34px;
+  border-radius:50%; cursor:pointer; font-size:.9rem; z-index:5; transition:all .28s;
+  display:flex; align-items:center; justify-content:center;
+}
+.modal-close:hover { background:rgba(200,150,46,.15); border-color:var(--gold); }
+.modal-category { font-size:.62rem; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:block; }
+.modal-name { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--cream); margin-bottom:8px; line-height:1.1; }
+.modal-desc { font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:rgba(245,230,211,.6); line-height:1.85; margin-bottom:24px; flex:1; }
+.modal-price { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold-l); margin-bottom:24px; }
+.modal-qty-row { display:flex; align-items:center; gap:16px; margin-bottom:20px; }
+.modal-qty-row span { font-size:.7rem; letter-spacing:2px; text-transform:uppercase; color:rgba(245,230,211,.4); }
+.modal-qty-ctrl { display:flex; align-items:center; gap:12px; }
+.mq-btn {
+  width:34px; height:34px; border-radius:50%; background:rgba(200,150,46,.12);
+  border:1px solid rgba(200,150,46,.25); color:var(--parchment); cursor:pointer;
+  font-size:1.1rem; transition:all .25s; display:flex; align-items:center; justify-content:center;
+}
+.mq-btn:hover { background:rgba(200,150,46,.25); }
+.mq-num { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--cream); min-width:28px; text-align:center; }
+.modal-add-btn {
+  background:var(--gold); color:var(--ink); border:none; padding:15px;
+  font-family:'DM Sans',sans-serif; font-size:.75rem; letter-spacing:2.5px;
+  text-transform:uppercase; font-weight:600; cursor:pointer; border-radius:2px;
+  transition:all .3s; width:100%;
+}
+.modal-add-btn:hover { background:var(--gold-l); transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,150,46,.35); }
+.modal-social { margin-top:16px; display:flex; align-items:center; gap:8px; padding-top:16px; border-top:1px solid var(--gb); }
+.modal-social span { font-size:.62rem; letter-spacing:2px; text-transform:uppercase; color:rgba(245,230,211,.3); margin-right:4px; }
+.social-icon-btn {
+  width:32px; height:32px; border-radius:50%; border:1px solid var(--gb);
+  background:var(--gs); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:all .28s; color:rgba(245,230,211,.5); text-decoration:none;
+}
+.social-icon-btn:hover { border-color:rgba(200,150,46,.4); color:var(--gold-l); background:rgba(200,150,46,.08); }
+.social-icon-btn svg { width:15px; height:15px; }
+
+/* ═══════════════════════════════════════════
+   SOCIAL SHARE BAR (Bottom)
+═══════════════════════════════════════════ */
+.social-bar {
+  background:var(--bark); border-top:1px solid var(--gb);
+  padding:36px 6vw; display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:20px;
+}
+
+.social-bar-left {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 16px 10px;
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+
+  z-index: 1000;
+}
+
+
+.social-bar-left h3 { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--cream); }
+.social-bar-left p { font-family:'Cormorant Garamond',serif; font-size:.88rem; color:rgba(245,230,211,.4); margin-top:3px; }
+.social-links { display:flex; gap:10px; flex-wrap:wrap; }
+.soc-btn {
+  display:flex; align-items:center; gap:8px; padding:10px 18px;
+  border-radius:2px; font-family:'DM Sans',sans-serif; font-size:.7rem;
+  letter-spacing:1.5px; text-transform:uppercase; font-weight:500;
+  text-decoration:none; transition:all .3s; border:1px solid transparent; cursor:pointer;
+}
+.soc-wa { background:#25D366; color:#fff; }
+.soc-wa:hover { background:#1eaf55; transform:translateY(-2px); box-shadow:0 8px 20px rgba(37,211,102,.3); }
+.soc-fb { background:#1877F2; color:#fff; }
+.soc-fb:hover { background:#0d65e0; transform:translateY(-2px); box-shadow:0 8px 20px rgba(24,119,242,.3); }
+.soc-ig { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff; }
+.soc-ig:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(220,39,67,.3); }
+.soc-tt { background:#000; color:#fff; border-color:rgba(255,255,255,.1); }
+.soc-tt:hover { background:#1a1a1a; transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.4); }
+.soc-em { background:transparent; color:var(--parchment); border-color:var(--gb); }
+.soc-em:hover { border-color:rgba(200,150,46,.4); color:var(--gold-l); transform:translateY(-2px); }
+.soc-btn svg { width:16px; height:16px; }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+.menu-footer {
+  background:var(--ink); border-top:1px solid var(--gb);
+  padding:40px 6vw 24px; text-align:center;
+}
+.menu-footer .nlogo { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--gold-l); letter-spacing:3px; text-decoration:none; display:inline-block; margin-bottom:10px; }
+.menu-footer p { font-size:.72rem; color:rgba(245,230,211,.22); letter-spacing:.5px; margin-top:14px; }
+
+/* ═══════════════════════════════════════════
+   TOAST NOTIFICATION
+═══════════════════════════════════════════ */
+.toast {
+  position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--mahogany); border:1px solid rgba(200,150,46,.35); color:var(--parchment);
+  padding:12px 24px; border-radius:3px; font-family:'Cormorant Garamond',serif;
+  font-size:1rem; letter-spacing:.5px; z-index:9000; pointer-events:none;
+  opacity:0; transition:all .3s; box-shadow:0 12px 36px rgba(0,0,0,.5); white-space:nowrap;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:900px) {
+  .book-spread { grid-template-columns:1fr; }
+  .book-spine { display:none; }
+  .page-left { border-radius:6px 6px 0 0; min-height:340px; }
+  .page-right { border-radius:0 0 6px 6px; min-height:auto; }
+  .items-grid { grid-template-columns:1fr 1fr; }
+  .modal-box { grid-template-columns:1fr; max-width:460px; }
+  .modal-img img { min-height:240px; max-height:280px; }
+}
+@media(max-width:600px) {
+  .book-world { padding:30px 4vw 60px; }
+  .page-left-content { padding:28px 24px; }
+  .page-right-inner { padding:24px 20px 50px; }
+  .items-grid { grid-template-columns:1fr; }
+  .cart-drawer { width:100%; }
+  .chapter-title { font-size:1.8rem; }
+  .social-bar { flex-direction:column; align-items:flex-start; }
+  .hero-title { font-size:3rem; }
+}
+@media(max-width:380px) {
+  .items-grid { grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cur"></div>
+<div id="curR"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="load-title">MANDELA</div>
+  <div class="load-sub">The Menu — Itahari, Nepal</div>
+  <div class="load-book">
+    <div class="load-page"></div>
+    <div class="load-page"></div>
+    <div class="load-page"></div>
+  </div>
+  <div class="load-bar-wrap"><div class="load-bar"></div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- TOP NAV -->
+<nav id="topnav">
+  <a href="mandela-cafe-premium.html" class="nav-logo">Mandela <span>Cafe</span></a>
+  <div class="nav-right">
+    <a href="mandela-cafe-premium.html" class="nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      Back
+    </a>
+    <button class="cart-btn" onclick="toggleCart()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:17px;height:17px"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+      Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="book-hero">
+  <div class="book-hero-bg">
+    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1920&q=90&fit=crop" alt="Mandela Cafe Menu">
+  </div>
+  <div class="book-hero-content">
+    <span class="hero-eyebrow">Mandela Cafe · Itahari, Sunsari</span>
+    <h1 class="hero-title">
+      The Menu
+      <em>2025 Edition</em>
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Turn every page of our handcrafted menu — artisan coffees, signature brews, kitchen-fresh bites, and indulgent desserts.</p>
+    <button class="hero-cta" onclick="document.querySelector('.chapter-nav').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+      Open the Menu
+    </button>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- CHAPTER NAV -->
+<div class="chapter-nav" id="chapterNav"></div>
+
+<!-- BOOK WORLD -->
+<div class="book-world" id="bookWorld">
+  <div class="book-spread" id="bookSpread">
+    <!-- SPINE -->
+    <div class="book-spine"><div class="spine-text">Mandela Cafe — Menu 2025</div></div>
+
+    <!-- LEFT PAGE -->
+    <div class="page-left" id="pageLeft">
+      <div class="page-left-bg"><img id="chapterImg" src="" alt="Chapter"></div>
+      <div class="page-left-overlay"></div>
+      <div class="page-left-content">
+        <span class="chapter-num" id="chapterNum">01</span>
+        <span class="chapter-label" id="chapterLabel">Chapter One</span>
+        <h2 class="chapter-title" id="chapterTitle">Title</h2>
+        <p class="chapter-desc" id="chapterDesc">Description</p>
+      </div>
+      <div class="page-num-left" id="pageNumLeft">Page 1</div>
+    </div>
+
+    <!-- RIGHT PAGE -->
+    <div class="page-right" id="pageRight">
+      <div class="page-right-inner">
+        <div class="page-header">
+          <h3 id="pageRightTitle">Menu</h3>
+          <span class="item-count" id="itemCount">0 items</span>
+        </div>
+        <div class="items-grid" id="itemsGrid"></div>
+      </div>
+      <div class="page-num-right" id="pageNumRight">Page 2</div>
+    </div>
+
+    <!-- FLIP PANEL (JS controlled) -->
+    <div class="flip-panel" id="flipPanel" style="display:none;left:50%;width:50%;right:0;">
+      <div class="flip-face flip-front">
+        <div class="flip-shadow"></div>
+      </div>
+      <div class="flip-face flip-back">
+        <div class="flip-shadow flip-shadow-back"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE NAVIGATION -->
+  <div class="page-nav">
+    <button class="pnav-btn prev" id="prevBtn" onclick="navigate(-1)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      Previous Chapter
+    </button>
+    <div class="page-indicator" id="pageIndicator"></div>
+    <button class="pnav-btn next" id="nextBtn" onclick="navigate(1)">
+      Next Chapter
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- SOCIAL BAR -->
+<div class="social-bar">
+  <div class="social-bar-left">
+    <h3>Share Our Menu</h3>
+    <p>Spread the love — share with friends &amp; family</p>
+  </div>
+  <div class="social-links">
+    <a class="soc-btn soc-wa" id="shareWa" href="#" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a class="soc-btn soc-fb" id="shareFb" href="#" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      Facebook
+    </a>
+    <a class="soc-btn soc-ig" id="shareIg" href="https://instagram.com" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      Instagram
+    </a>
+    <a class="soc-btn soc-tt" id="shareTt" href="https://tiktok.com/@mandelacafe" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.88a8.27 8.27 0 004.84 1.55V7a4.85 4.85 0 01-1.07-.31z"/></svg>
+      TikTok
+    </a>
+    <a class="soc-btn soc-em" id="shareEmail" href="#" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+      Email
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="menu-footer">
+  <a href="mandela-cafe-premium.html" class="nlogo">Mandela Cafe</a>
+  <br>
+  <a href="https://wa.me/9779800000000" style="color:var(--gold);font-size:.8rem;letter-spacing:1px;">+977 980-000-0000</a>
+  &nbsp;&nbsp;
+  <a href="mailto:hello@mandelacafe.com" style="color:rgba(245,230,211,.4);font-size:.8rem;">hello@mandelacafe.com</a>
+  <p>Itahari, Sunsari District, Nepal &nbsp;·&nbsp; Open Daily 8AM – 9PM &nbsp;·&nbsp; © 2025 Mandela Cafe</p>
+</footer>
+
+<!-- CART OVERLAY + DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <div>
+      <h2>Your Order</h2>
+      <p id="cartHeadSub">0 items selected</p>
+    </div>
+    <button class="cart-close" onclick="toggleCart()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:16px;height:16px"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-subtotal">
+      <span>Order Total</span>
+      <strong id="cartTotal">Rs 0</strong>
+    </div>
+    <textarea class="cart-note" id="cartNote" placeholder="Special instructions, allergies, preferences..."></textarea>
+    <div class="order-btns">
+      <button class="wa-order-btn" onclick="orderViaWA()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </button>
+      <button class="clear-btn" onclick="clearCart()">Clear Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- ITEM DETAIL MODAL -->
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-img">
+      <img id="modalImg" src="" alt="">
+      <div class="modal-img-overlay"></div>
+      <div class="modal-badges" id="modalBadges"></div>
+    </div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModalDirect()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:15px;height:15px"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <span class="modal-category" id="modalCat"></span>
+      <div class="modal-name" id="modalName"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-qty-row">
+        <span>Quantity</span>
+        <div class="modal-qty-ctrl">
+          <button class="mq-btn" onclick="modalQty(-1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path stroke-linecap="round" d="M5 12h14"/></svg>
+          </button>
+          <span class="mq-num" id="modalQtyNum">1</span>
+          <button class="mq-btn" onclick="modalQty(1)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="modal-add-btn" onclick="addFromModal()">Add to Order</button>
+      <div class="modal-social">
+        <span>Share</span>
+        <a id="mSocWa" href="#" target="_blank" class="social-icon-btn" title="Share on WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a id="mSocFb" href="#" target="_blank" class="social-icon-btn" title="Share on Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a id="mSocIg" href="https://instagram.com/mandelacafe" target="_blank" class="social-icon-btn" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a id="mSocEmail" href="#" class="social-icon-btn" title="Share via Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════
+const CHAPTERS = [
+  {
+    id: 'hot',
+    label: 'Chapter One',
+    title: 'Hot <em>Beverages</em>',
+    titlePlain: 'Hot Beverages',
+    desc: 'Expertly pulled espressos, velvety lattes and warming teas — each crafted to order by our certified baristas using single-origin Nepali and Ethiopian beans.',
+    img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=90&fit=crop',
+    num: '01',
+    pageL: 'Page 1',
+    pageR: 'Page 2'
+  },
+  {
+    id: 'cold',
+    label: 'Chapter Two',
+    title: 'Cold <em>Beverages</em>',
+    titlePlain: 'Cold Beverages',
+    desc: 'Slow-steeped cold brews, blended frappes, freshly pressed coolers — designed to refresh and delight on any Itahari afternoon.',
+    img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&q=90&fit=crop',
+    num: '02',
+    pageL: 'Page 3',
+    pageR: 'Page 4'
+  },
+  {
+    id: 'food',
+    label: 'Chapter Three',
+    title: 'Food <em>& Kitchen</em>',
+    titlePlain: 'Food & Kitchen',
+    desc: 'Kitchen-fresh bites, all-day brunch plates and artisan sandwiches — made with locally sourced ingredients from Sunsari farms.',
+    img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=90&fit=crop',
+    num: '03',
+    pageL: 'Page 5',
+    pageR: 'Page 6'
+  },
+  {
+    id: 'dessert',
+    label: 'Chapter Four',
+    title: 'Desserts <em>& Sweet</em>',
+    titlePlain: 'Desserts & Sweet',
+    desc: 'Indulgent finales — handcrafted pastries, layered dessert jars, warm brownies and artisan gelato to complete your Mandela experience.',
+    img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=900&q=90&fit=crop',
+    num: '04',
+    pageL: 'Page 7',
+    pageR: 'Page 8'
+  },
+  {
+    id: 'sig',
+    label: 'Chapter Five',
+    title: 'Signature <em>Specials</em>',
+    titlePlain: 'Signature Specials',
+    desc: 'Mandela originals — recipes invented in our kitchen and found nowhere else in Eastern Nepal. These are the dishes and drinks that started it all.',
+    img: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=900&q=90&fit=crop',
+    num: '05',
+    pageL: 'Page 9',
+    pageR: 'Page 10'
+  }
+];
+
+const BADGE_MAP = {
+  sig: { label:'Signature', cls:'badge-sig' },
+  hot: { label:'Hot', cls:'badge-hot' },
+  cold: { label:'Cold', cls:'badge-cold' },
+  veg: { label:'Veg', cls:'badge-veg' },
+  best: { label:'Bestseller', cls:'badge-best' }
+};
+
+const MENU = [
+  // HOT
+  { id:1, name:'Mandela Signature Espresso', desc:'Bold double shot with gold-dust froth, pulled on our La Marzocca. Our proudest craft.', price:180, priceStr:'Rs 180', img:'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600&q=85&fit=crop', tags:['sig','hot','best'], cat:'hot' },
+  { id:2, name:'Classic Cappuccino', desc:'Perfectly steamed micro-foam over balanced double espresso, finished with a dusting of cacao.', price:160, priceStr:'Rs 160', img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=85&fit=crop', tags:['hot','veg'], cat:'hot' },
+  { id:3, name:'Flat White', desc:'Silky micro-foamed milk over a double ristretto. Barista favorite, guest obsession.', price:170, priceStr:'Rs 170', img:'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&q=85&fit=crop', tags:['hot'], cat:'hot' },
+  { id:4, name:'Rose Cardamom Milk Tea', desc:'Nepali roots meet floral elegance — hand-blended cardamom tea with rose-infused steamed milk.', price:190, priceStr:'Rs 190', img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=85&fit=crop', tags:['sig','hot','veg'], cat:'hot' },
+  { id:5, name:'Dirty Matcha Latte', desc:'Japanese ceremonial grade matcha over a single espresso, steamed oat milk, honey drizzle.', price:210, priceStr:'Rs 210', img:'https://images.unsplash.com/photo-1582657233945-c8027cc6a0b8?w=600&q=85&fit=crop', tags:['hot','veg'], cat:'hot' },
+  { id:6, name:'Turmeric Golden Latte', desc:'Anti-inflammatory golden blend — turmeric, ginger, cinnamon, steamed almond milk, black pepper.', price:180, priceStr:'Rs 180', img:'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600&q=85&fit=crop', tags:['hot','veg'], cat:'hot' },
+  // COLD
+  { id:7, name:'Iced Brown Sugar Latte', desc:'Cold brew over ice, caramel brown sugar syrup, oat milk, cinnamon powder. TikTok famous.', price:220, priceStr:'Rs 220', img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=85&fit=crop', tags:['cold','best'], cat:'cold' },
+  { id:8, name:'Hazelnut Mocha Freeze', desc:'Triple chocolate hazelnut, double espresso blended over crushed ice, dark cacao drizzle.', price:260, priceStr:'Rs 260', img:'https://images.unsplash.com/photo-1520201163981-8cc95007dd2a?w=600&q=85&fit=crop', tags:['sig','cold','best'], cat:'cold' },
+  { id:9, name:'Cold Brew Tonic', desc:'Single-origin 16-hour cold brew on Himalayan tonic water over hand-chipped ice. Crisp, complex.', price:280, priceStr:'Rs 280', img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=85&fit=crop', tags:['sig','cold'], cat:'cold' },
+  { id:10, name:'Mango Matcha Cooler', desc:'Ceremonial matcha blended with fresh Himalayan mango, wildflower honey, crushed ice.', price:240, priceStr:'Rs 240', img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=85&fit=crop', tags:['cold','veg'], cat:'cold' },
+  { id:11, name:'Passion Fruit Lemonade', desc:'Freshly squeezed lemon, passion fruit pulp, mint leaves, sparkling water, cane sugar rim.', price:200, priceStr:'Rs 200', img:'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=85&fit=crop', tags:['cold','veg'], cat:'cold' },
+  { id:12, name:'Strawberry Basil Fizz', desc:'House-macerated strawberry, fresh basil, lime, topped with Himalayan sparkling water.', price:210, priceStr:'Rs 210', img:'https://images.unsplash.com/photo-1497534446932-c925b458314e?w=600&q=85&fit=crop', tags:['cold','veg'], cat:'cold' },
+  // FOOD
+  { id:13, name:'Avocado Toast Deluxe', desc:'Multigrain sourdough, smashed avocado, poached egg, chilli flakes, sea salt, micro herbs.', price:340, priceStr:'Rs 340', img:'https://images.unsplash.com/photo-1603046891726-36bfd957e0bf?w=600&q=85&fit=crop', tags:['veg'], cat:'food' },
+  { id:14, name:'Cafe Breakfast Platter', desc:'Two scrambled eggs, artisan sourdough toast, grilled tomatoes, seasonal fruit, fresh brew.', price:450, priceStr:'Rs 450', img:'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=600&q=85&fit=crop', tags:['best'], cat:'food' },
+  { id:15, name:'Grilled Cheese Sandwich', desc:'Three-cheese blend on thick sourdough, caramelized onion, roasted garlic herb butter, served with greens.', price:280, priceStr:'Rs 280', img:'https://images.unsplash.com/photo-1528736235302-52922df5c122?w=600&q=85&fit=crop', tags:['veg'], cat:'food' },
+  { id:16, name:'Seasonal Fruit Platter', desc:'Hand-cut local Sunsari fruits, Greek yogurt dip, wildflower honey, toasted seeds.', price:260, priceStr:'Rs 260', img:'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=600&q=85&fit=crop', tags:['veg','best'], cat:'food' },
+  { id:17, name:'Smoked Chicken Wrap', desc:'Herbed flatbread, smoked tandoori chicken, hummus, roasted peppers, rocket, garlic aioli.', price:360, priceStr:'Rs 360', img:'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=85&fit=crop', tags:[], cat:'food' },
+  { id:18, name:'Classic Club Sandwich', desc:'Triple-decker toasted white, chicken, bacon, lettuce, tomato, egg, garlic mayo, served with fries.', price:380, priceStr:'Rs 380', img:'https://images.unsplash.com/photo-1553909489-cd47e0907980?w=600&q=85&fit=crop', tags:['best'], cat:'food' },
+  // DESSERT
+  { id:19, name:'Belgian Waffle Stack', desc:'Double waffle stack, whipped cream, mixed berry compote, maple syrup, toasted almond flakes.', price:380, priceStr:'Rs 380', img:'https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=600&q=85&fit=crop', tags:['sig','veg','best'], cat:'dessert' },
+  { id:20, name:'Dark Chocolate Brownie', desc:'Dense fudge brownie, warm vanilla gelato, raspberry coulis, edible gold dust.', price:220, priceStr:'Rs 220', img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=85&fit=crop', tags:['veg','best'], cat:'dessert' },
+  { id:21, name:'Tiramisu Jar', desc:'Classic Italian tiramisu in a mason jar — espresso-soaked ladyfingers, mascarpone cream, cacao.', price:290, priceStr:'Rs 290', img:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=85&fit=crop', tags:['sig','veg'], cat:'dessert' },
+  { id:22, name:'Creme Brulee', desc:'Vanilla bean custard, caramelized sugar crust, served warm with fresh berries and whipped cream.', price:310, priceStr:'Rs 310', img:'https://images.unsplash.com/photo-1470324161839-ce2bb6fa6bc3?w=600&q=85&fit=crop', tags:['veg'], cat:'dessert' },
+  // SIGNATURE
+  { id:23, name:'Mandela Cold Brew Box', desc:'Our house cold brew concentrate, 500ml, 16-hour steep, packaged to take home. Serves 4.', price:450, priceStr:'Rs 450', img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=85&fit=crop', tags:['sig','cold','best'], cat:'sig' },
+  { id:24, name:'The Barista Special', desc:'Daily rotating creation by our head barista — ask the team what magic they are making today.', price:250, priceStr:'Rs 250+', img:'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=85&fit=crop', tags:['sig','hot'], cat:'sig' },
+  { id:25, name:'Mandela Experience Set', desc:'Signature espresso, rose cardamom tea, Belgian waffle, and tiramisu jar for two — our ultimate set.', price:890, priceStr:'Rs 890', img:'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=85&fit=crop', tags:['sig','best'], cat:'sig' },
+  { id:26, name:'Golden Hour Latte', desc:'24K gold leaf, single-origin espresso, honey, saffron-infused steamed milk. Limited daily.', price:350, priceStr:'Rs 350', img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=85&fit=crop', tags:['sig','hot'], cat:'sig' }
+];
+
+// ══════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════
+let currentChapter = 0;
+let cart = {};
+let modalItem = null;
+let modalQtyVal = 1;
+let isAnimating = false;
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+function init() {
+  buildChapterNav();
+  renderChapter(0, null);
+  setupSocialLinks();
+}
+
+function buildChapterNav() {
+  const nav = document.getElementById('chapterNav');
+  nav.innerHTML = CHAPTERS.map((ch, i) =>
+    `<button class="ch-btn${i===0?' active':''}" onclick="navigate(${i - currentChapter})" id="chBtn${i}">${ch.titlePlain}</button>`
+  ).join('');
+}
+
+function renderChapter(idx, direction) {
+  const ch = CHAPTERS[idx];
+  const items = MENU.filter(m => m.cat === ch.id);
+
+  // Left page
+  document.getElementById('chapterImg').src = ch.img;
+  document.getElementById('chapterNum').textContent = ch.num;
+  document.getElementById('chapterLabel').textContent = ch.label;
+  document.getElementById('chapterTitle').innerHTML = ch.title;
+  document.getElementById('chapterDesc').textContent = ch.desc;
+  document.getElementById('pageNumLeft').textContent = ch.pageL;
+  document.getElementById('pageNumRight').textContent = ch.pageR;
+  document.getElementById('pageRightTitle').textContent = ch.titlePlain;
+  document.getElementById('itemCount').textContent = items.length + ' items';
+
+  // Right page items
+  document.getElementById('itemsGrid').innerHTML = items.map(item => `
+    <div class="item-card" onclick="openModal(${item.id})">
+      <div class="item-img">
+        <img src="${item.img}" alt="${item.name}" loading="lazy">
+        ${item.tags.length ? `<span class="item-badge ${BADGE_MAP[item.tags[0]].cls}">${BADGE_MAP[item.tags[0]].label}</span>` : ''}
+      </div>
+      <div class="item-body">
+        <div class="item-name">${item.name}</div>
+        <div class="item-desc">${item.desc.substring(0,72)}${item.desc.length>72?'...':''}</div>
+        <div class="item-footer">
+          <span class="item-price">${item.priceStr}</span>
+          <button class="add-btn" onclick="event.stopPropagation();quickAdd(${item.id})" title="Add to cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  // Nav buttons
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === CHAPTERS.length - 1;
+
+  // Dots
+  document.getElementById('pageIndicator').innerHTML = CHAPTERS.map((_,i) =>
+    `<div class="pi-dot${i===idx?' active':''}"></div>`
+  ).join('');
+
+  // Active chapter nav btn
+  document.querySelectorAll('.ch-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+
+  // Update chapter nav button onclick
+  document.querySelectorAll('.ch-btn').forEach((b, i) => {
+    b.onclick = () => navigate(i - currentChapter);
+  });
+}
+
+// ══════════════════════════════════════════════════
+// 3D PAGE FLIP NAVIGATION
+// ══════════════════════════════════════════════════
+function navigate(delta) {
+  if (isAnimating) return;
+  const target = currentChapter + delta;
+  if (target < 0 || target >= CHAPTERS.length) return;
+
+  isAnimating = true;
+  const panel = document.getElementById('flipPanel');
+  const direction = delta > 0 ? 'forward' : 'back';
+
+  // Setup flip panel
+  panel.style.display = 'block';
+  panel.style.position = 'absolute';
+  panel.style.top = '0';
+  panel.style.bottom = '0';
+
+  if (direction === 'forward') {
+    // Flip from right page turning left
+    panel.style.left = '50%';
+    panel.style.width = '50%';
+    panel.style.transformOrigin = 'left center';
+    // Front shows right page content, back shows next left page
+    panel.querySelector('.flip-front').style.background = 'var(--page-w)';
+    panel.querySelector('.flip-back').style.background = 'var(--ink)';
+  } else {
+    // Flip from left page turning right
+    panel.style.left = '0';
+    panel.style.width = '50%';
+    panel.style.transformOrigin = 'right center';
+    panel.querySelector('.flip-front').style.background = 'var(--ink)';
+    panel.querySelector('.flip-back').style.background = 'var(--page-w)';
+  }
+
+  // Add 3D flip class
+  panel.style.transition = 'transform 0.78s cubic-bezier(.76,0,.24,1)';
+  panel.style.transform = 'rotateY(0deg)';
+
+  // Trigger animation
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      panel.style.transform = direction === 'forward' ? 'rotateY(-180deg)' : 'rotateY(180deg)';
+
+      // Mid-flip: swap content
+      setTimeout(() => {
+        currentChapter = target;
+        renderChapter(target, direction);
+      }, 380);
+
+      // End of flip
+      setTimeout(() => {
+        panel.style.display = 'none';
+        panel.style.transform = 'rotateY(0deg)';
+        isAnimating = false;
+
+        // Scroll to book if needed
+        const bookEl = document.getElementById('bookWorld');
+        const rect = bookEl.getBoundingClientRect();
+        if (rect.top < 60) {
+          bookEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 820);
+    });
+  });
+}
+
+// ══════════════════════════════════════════════════
+// CART SYSTEM
+// ══════════════════════════════════════════════════
+function quickAdd(id) {
+  const item = MENU.find(m => m.id === id);
+  if (!item) return;
+  cart[id] = cart[id] ? { ...cart[id], qty: cart[id].qty + 1 } : { ...item, qty: 1 };
+  updateCart();
+  showToast(`${item.name} added to order`);
+}
+
+function updateCart() {
+  const total = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
+  const count = Object.values(cart).reduce((s, i) => s + i.qty, 0);
+
+  // Count badge
+  const cc = document.getElementById('cartCount');
+  cc.textContent = count;
+  cc.classList.remove('bump');
+  void cc.offsetWidth;
+  cc.classList.add('bump');
+
+  document.getElementById('cartHeadSub').textContent = count + ' item' + (count !== 1 ? 's' : '') + ' selected';
+  document.getElementById('cartTotal').textContent = 'Rs ' + total.toLocaleString();
+
+  // Render items
+  const el = document.getElementById('cartItems');
+  if (count === 0) {
+    el.innerHTML = `<div class="cart-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+      <p>Your order is empty.<br>Browse the menu and add items.</p>
+    </div>`;
+  } else {
+    el.innerHTML = Object.values(cart).map(item => `
+      <div class="cart-item">
+        <div class="ci-img"><img src="${item.img}" alt="${item.name}" loading="lazy"></div>
+        <div class="ci-info">
+          <div class="ci-name">${item.name}</div>
+          <div class="ci-price">${item.priceStr} each</div>
+          <div class="ci-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path stroke-linecap="round" d="M5 12h14"/></svg>
+            </button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="ci-remove" onclick="removeItem(${item.id})">Remove</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) delete cart[id];
+  updateCart();
+}
+
+function removeItem(id) {
+  delete cart[id];
+  updateCart();
+}
+
+function clearCart() {
+  cart = {};
+  updateCart();
+  showToast('Order cleared');
+}
+
+function toggleCart() {
+  const overlay = document.getElementById('cartOverlay');
+  const drawer = document.getElementById('cartDrawer');
+  const open = overlay.classList.contains('open');
+  overlay.classList.toggle('open', !open);
+  drawer.classList.toggle('open', !open);
+  document.body.style.overflow = open ? '' : 'hidden';
+}
+
+function orderViaWA() {
+  const items = Object.values(cart);
+  if (!items.length) { showToast('Add items to your order first'); return; }
+  const note = document.getElementById('cartNote').value;
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  let msg = 'Hi! I would like to place an order at Mandela Cafe:%0A%0A';
+  items.forEach(i => { msg += `${i.qty}x ${i.name} — ${i.priceStr}%0A`; });
+  msg += `%0ATotal: Rs ${total.toLocaleString()}`;
+  if (note) msg += `%0A%0ANote: ${encodeURIComponent(note)}`;
+  window.open('https://wa.me/9779800000000?text=' + msg, '_blank');
+}
+
+// ══════════════════════════════════════════════════
+// ITEM MODAL
+// ══════════════════════════════════════════════════
+function openModal(id) {
+  const item = MENU.find(m => m.id === id);
+  if (!item) return;
+  modalItem = item;
+  modalQtyVal = 1;
+  document.getElementById('modalImg').src = item.img;
+  document.getElementById('modalCat').textContent = CHAPTERS.find(c => c.id === item.cat)?.titlePlain || '';
+  document.getElementById('modalName').textContent = item.name;
+  document.getElementById('modalDesc').textContent = item.desc;
+  document.getElementById('modalPrice').textContent = item.priceStr;
+  document.getElementById('modalQtyNum').textContent = 1;
+  document.getElementById('modalBadges').innerHTML = item.tags.map(t => `<span class="item-badge ${BADGE_MAP[t]?.cls||''}">${BADGE_MAP[t]?.label||t}</span>`).join('');
+  // Social links
+  const shareText = encodeURIComponent(`Check out ${item.name} at Mandela Cafe, Itahari! ${item.priceStr}`);
+  const shareUrl = encodeURIComponent(window.location.href);
+  document.getElementById('mSocWa').href = `https://wa.me/?text=${shareText}%20${shareUrl}`;
+  document.getElementById('mSocFb').href = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}&quote=${shareText}`;
+  document.getElementById('mSocEmail').href = `mailto:?subject=Check this out at Mandela Cafe&body=${shareText} ${window.location.href}`;
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalBg')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalBg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function modalQty(delta) {
+  modalQtyVal = Math.max(1, modalQtyVal + delta);
+  document.getElementById('modalQtyNum').textContent = modalQtyVal;
+}
+
+function addFromModal() {
+  if (!modalItem) return;
+  const id = modalItem.id;
+  if (cart[id]) {
+    cart[id].qty += modalQtyVal;
+  } else {
+    cart[id] = { ...modalItem, qty: modalQtyVal };
+  }
+  updateCart();
+  closeModalDirect();
+  showToast(`${modalQtyVal}x ${modalItem.name} added`);
+}
+
+// ══════════════════════════════════════════════════
+// SOCIAL LINKS SETUP
+// ══════════════════════════════════════════════════
+function setupSocialLinks() {
+  const url = encodeURIComponent(window.location.href);
+  const msg = encodeURIComponent('Check out the Mandela Cafe menu — premium coffee & food in Itahari, Nepal!');
+  document.getElementById('shareWa').href = `https://wa.me/?text=${msg}%20${url}`;
+  document.getElementById('shareFb').href = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+  document.getElementById('shareEmail').href = `mailto:?subject=Mandela Cafe Menu&body=${msg} ${window.location.href}`;
+}
+
+// ══════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ══════════════════════════════════════════════════
+// CURSOR
+// ══════════════════════════════════════════════════
+const curEl = document.getElementById('cur');
+const curR = document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  curEl.style.left = mx+'px'; curEl.style.top = my+'px';
+});
+(function lag(){
+  rx += (mx-rx)*.13; ry += (my-ry)*.13;
+  curR.style.left = rx+'px'; curR.style.top = ry+'px';
+  requestAnimationFrame(lag);
+})();
+document.addEventListener('mouseover', e => {
+  if (e.target.closest('a,button,.item-card,.social-icon-btn,.soc-btn')) {
+    curEl.classList.add('sm'); curR.classList.add('big');
+  }
+});
+document.addEventListener('mouseout', e => {
+  if (e.target.closest('a,button,.item-card,.social-icon-btn,.soc-btn')) {
+    curEl.classList.remove('sm'); curR.classList.remove('big');
+  }
+});
+
+// ══════════════════════════════════════════════════
+// NAV SCROLL
+// ══════════════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('topnav').classList.toggle('solid', window.scrollY > 60);
+});
+
+// ══════════════════════════════════════════════════
+// KEYBOARD
+// ══════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (document.getElementById('modalBg').classList.contains('open')) {
+    if (e.key === 'Escape') closeModalDirect();
+    return;
+  }
+  if (document.getElementById('cartDrawer').classList.contains('open')) {
+    if (e.key === 'Escape') toggleCart();
+    return;
+  }
+  if (e.key === 'ArrowRight') navigate(1);
+  if (e.key === 'ArrowLeft') navigate(-1);
+});
+
+// ══════════════════════════════════════════════════
+// TOUCH SWIPE for mobile page flip
+// ══════════════════════════════════════════════════
+let touchStartX = 0;
+document.getElementById('bookSpread').addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+}, { passive: true });
+document.getElementById('bookSpread').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 60) navigate(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+// ══════════════════════════════════════════════════
+// LOADER
+// ══════════════════════════════════════════════════
+window.addEventListener('load', () => {
+  init();
+  updateCart();
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('out');
+    setTimeout(() => document.getElementById('loader').remove(), 1000);
+  }, 2600);
+});
+</script>
+</body>
+</html>
